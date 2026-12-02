@@ -23,6 +23,7 @@ pub fn decode_insn_with_objdump(insn: &[u8], address: u64, arch: ArchKind) -> Re
             ["powerpc64le-linux-gnu-objdump", "objdump"],
         ),
         ArchKind::RiscV32 => ("riscv:rv32", ["riscv32-linux-gnu-objdump", "objdump"]),
+        ArchKind::I386 => todo!(),
     };
 
     let objdump = objdump_bin_candidates
