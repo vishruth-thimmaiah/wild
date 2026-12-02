@@ -351,6 +351,8 @@ pub(crate) enum Emulation {
     I386Pep,
     #[strum(serialize = "elf32lriscv", message = "RISC-V 32-bit ELF target")]
     RiscV32,
+    #[strum(serialize = "elf_i386", message = "Intel I386 ELF target")]
+    I386,
     #[strum(disabled)]
     Unsupported,
 }
@@ -366,6 +368,7 @@ impl Emulation {
             Emulation::LoongArch64 => Architecture::LoongArch64,
             Emulation::Ppc64 => Architecture::Ppc64,
             Emulation::RiscV32 => Architecture::RiscV32,
+            Emulation::I386 => Architecture::I386,
             Emulation::Unsupported => Architecture::Unsupported,
         }
     }
@@ -521,6 +524,10 @@ const fn default_emulation() -> Emulation {
     {
         return Emulation::RiscV32;
     }
+    #[cfg(target_arch = "x86")]
+    {
+        return Emulation::I386;
+    }
 
     #[allow(unreachable_code)]
     Emulation::Unsupported
@@ -600,6 +607,7 @@ impl ElfArgs {
             Architecture::LoongArch64 => Emulation::LoongArch64,
             Architecture::Ppc64 => Emulation::Ppc64,
             Architecture::RiscV32 => Emulation::RiscV32,
+            Architecture::I386 => Emulation::I386,
             Architecture::Unsupported => Emulation::Unsupported,
         });
     }
@@ -2614,6 +2622,7 @@ impl platform::Args for ElfArgs {
             Architecture::LoongArch64 => Alignment { exponent: 16 },
             Architecture::Ppc64 => Alignment { exponent: 16 },
             Architecture::RiscV32 => Alignment { exponent: 12 },
+            Architecture::I386 => Alignment { exponent: 12 },
             Architecture::Unsupported => unreachable!(),
         }
     }

@@ -195,6 +195,9 @@ pub(crate) fn link_for_arch<'data, F: FileSystem>(
         crate::arch::Architecture::RiscV32 => {
             linker.link_for_arch::<Elf32, crate::elf_riscv::ElfRiscV32>(args)
         }
+        crate::arch::Architecture::I386 => {
+            linker.link_for_arch::<Elf32, crate::elf_i386::ElfI386>(args)
+        }
         crate::arch::Architecture::Unsupported => {
             bail!(
                 "No default target architecture known for host platform. \
