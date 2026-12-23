@@ -7,16 +7,133 @@ use crate::relaxation::RelocationModifier;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RelaxationKind {
+    /// Leave the instruction alone. Used when we only want to change the kind of relocation used.
     NoOp,
+
+    /// `movl foo@indntpoff, %eax` (0xa1) -> `movl $foo, %eax` (0xb8).
+    TlsIeToLeMovEax,
+
+    /// `movl foo@indntpoff/%gotntpoff(%ebx), %reg` (0x8b) -> `movl $foo, %reg` (0xc7 0xc0|reg).
+    TlsIeToLeMovReg,
+
+    /// `addl foo@indntpoff, %reg` (0x03) -> `addl $foo, %reg` (0x81 0xc0|reg).
+    TlsIeToLeAddReg,
+
+    /// `addl foo@gotntpoff(%ebx), %reg` (0x03) -> `leal foo(%reg), %reg` (0x8d 0x80|(reg<<3)|reg).
+    TlsGotIeToLeAddToLea,
+
+    /// `leal x@tlsgd(,%ebx,1), %eax; call ___tls_get_addr@plt` (or `leal x@tlsgd(%reg), %eax; call *___tls_get_addr@got(%reg)`)
+    /// -> `movl %gs:0, %eax; subl $x@tpoff, %eax`.
+    TlsGdToLe,
+
+    /// `leal x@tlsgd(,%ebx,1), %eax; call ___tls_get_addr@plt` (or `leal x@tlsgd(%reg), %eax; call *___tls_get_addr@got(%reg)`)
+    /// -> `movl %gs:0, %eax; addl x@gotntpoff(%ebx), %eax`.
+    TlsGdToIe,
+
+    /// `leal x(%reg), %eax; call ___tls_get_addr@plt`
+    /// -> `movl %gs:0, %eax; nop; leal 0(%esi,1), %esi`.
+    TlsLdToLePlt,
+
+    /// `leal x(%reg), %eax; call *___tls_get_addr@got(%reg)`
+    /// -> `movl %gs:0, %eax; leal (%esi), %esi`.
+    TlsLdToLeGot,
+
+    /// `leal x@tlsdesc(%ebx), %eax` (0x8d 0x83) -> `leal x@ntpoff, %eax` (0x8d 0x05).
+    TlsGotDescToLe,
+
+    /// `leal x@tlsdesc(%ebx), %eax` (0x8d 0x83) -> `movl x@gotntpoff(%ebx), %eax` (0x8b 0x83).
+    TlsGotDescToIe,
+
+    /// `call *x@tlsdesc(%eax)` -> `xchg %ax, %ax` (0x66 0x90).
+    TlsDescCallToNop,
 }
 
 impl RelaxationKind {
-    pub fn apply(self, _section_bytes: &mut [u8], _offset_in_section: &mut u64, _addend: &mut i64) {
+    pub fn apply(self, section_bytes: &mut [u8], offset_in_section: &mut u64, _addend: &mut i64) {
+        let offset = *offset_in_section as usize;
+        match self {
+            RelaxationKind::NoOp => {}
+            RelaxationKind::TlsIeToLeMovEax => {
+                section_bytes[offset - 1] = 0xb8;
+            }
+            RelaxationKind::TlsIeToLeMovReg => {
+                let reg = (section_bytes[offset - 1] >> 3) & 7;
+                section_bytes[offset - 2] = 0xc7;
+                section_bytes[offset - 1] = 0xc0 | reg;
+            }
+            RelaxationKind::TlsIeToLeAddReg => {
+                let reg = (section_bytes[offset - 1] >> 3) & 7;
+                section_bytes[offset - 2] = 0x81;
+                section_bytes[offset - 1] = 0xc0 | reg;
+            }
+            RelaxationKind::TlsGotIeToLeAddToLea => {
+                let reg = (section_bytes[offset - 1] >> 3) & 7;
+                section_bytes[offset - 2] = 0x8d;
+                section_bytes[offset - 1] = 0x80 | (reg << 3) | reg;
+            }
+            RelaxationKind::TlsGdToLe => {
+                const INST: [u8; 12] = [
+                    0x65, 0xa1, 0x00, 0x00, 0x00, 0x00, // movl %gs:0, %eax
+                    0x81, 0xe8, 0, 0, 0, 0, // subl $x@tpoff, %eax
+                ];
+                let start = if section_bytes[offset - 2] == 0x04 {
+                    offset - 3
+                } else {
+                    offset - 2
+                };
+                section_bytes[start..start + INST.len()].copy_from_slice(&INST);
+                *offset_in_section = (start + 8) as u64;
+            }
+            RelaxationKind::TlsGdToIe => {
+                const INST: [u8; 12] = [
+                    0x65, 0xa1, 0x00, 0x00, 0x00, 0x00, // movl %gs:0, %eax
+                    0x03, 0x83, 0, 0, 0, 0, // addl x@gotntpoff(%ebx), %eax
+                ];
+                let start = if section_bytes[offset - 2] == 0x04 {
+                    offset - 3
+                } else {
+                    offset - 2
+                };
+                section_bytes[start..start + INST.len()].copy_from_slice(&INST);
+                *offset_in_section = (start + 8) as u64;
+            }
+            RelaxationKind::TlsLdToLePlt => {
+                const INST: [u8; 11] = [
+                    0x65, 0xa1, 0x00, 0x00, 0x00, 0x00, // movl %gs:0, %eax
+                    0x90, // nop
+                    0x8d, 0x74, 0x26, 0x00, // leal 0(%esi,1), %esi
+                ];
+                section_bytes[offset - 2..offset - 2 + INST.len()].copy_from_slice(&INST);
+            }
+            RelaxationKind::TlsLdToLeGot => {
+                const INST: [u8; 12] = [
+                    0x65, 0xa1, 0x00, 0x00, 0x00, 0x00, // movl %gs:0, %eax
+                    0x8d, 0xb6, 0x00, 0x00, 0x00, 0x00, // leal (%esi), %esi
+                ];
+                section_bytes[offset - 2..offset - 2 + INST.len()].copy_from_slice(&INST);
+            }
+            RelaxationKind::TlsGotDescToLe => {
+                section_bytes[offset - 1] = (section_bytes[offset - 1] & 0x38) | 0x05;
+            }
+            RelaxationKind::TlsGotDescToIe => {
+                section_bytes[offset - 2] = 0x8b;
+            }
+            RelaxationKind::TlsDescCallToNop => {
+                section_bytes[offset] = 0x66;
+                section_bytes[offset + 1] = 0x90;
+            }
+        }
     }
 
     #[must_use]
     pub fn next_modifier(&self) -> RelocationModifier {
-        RelocationModifier::Normal
+        match self {
+            RelaxationKind::TlsGdToLe
+            | RelaxationKind::TlsGdToIe
+            | RelaxationKind::TlsLdToLePlt
+            | RelaxationKind::TlsLdToLeGot => RelocationModifier::SkipNextRelocation,
+            _ => RelocationModifier::Normal,
+        }
     }
 }
 type RelocSizeAndRange = (RelocationSize, AllowedRange);
