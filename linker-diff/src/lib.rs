@@ -234,6 +234,15 @@ impl Config {
                 // 64-bit `mov` through a plain GOTPCREL to a `lea` when the symbol is
                 // non-interposable, but LLD keeps the GOT load. Both are correct.
                 "rel.extra-opt.R_X86_64_GOTPCREL.MovIndirectToLea.*",
+                // Wild and GNU ld relax R_386_GOT32X when the symbol is non-interposable, but LLD
+                // keeps the GOT load/call. Both are correct.
+                "rel.extra-opt.R_386_GOT32X.MovGotToAbsolute.*",
+                "rel.extra-opt.R_386_GOT32X.MovGotToLea.*",
+                "rel.extra-opt.R_386_GOT32X.CallGotToRelative.*",
+                "rel.extra-opt.R_386_GOT32X.JmpGotToRelative.*",
+                "rel.extra-opt.R_386_GOT32X.AddGotToAbsolute.*",
+                "rel.extra-opt.R_386_GOT32X.CmpGotToAbsolute.*",
+                "rel.extra-opt.R_386_GOT32X.PushGotToAbsolute.*",
                 // We don't yet support emitting warnings.
                 "section.gnu.warning",
                 // GNU ld sometimes applies relaxations that we don't yet.

@@ -19,8 +19,13 @@
 //#NoProgramHeader:GNU_PROPERTY
 //#SkipArch:riscv64,riscv32
 
-//#Config:nophdrs:nophdrs-base
+//#Config:nophdrs-64bit:nophdrs-base
+//#SkipArch:i386
 //#LinkArgs:-shared -z now -T ./linker-script-phdrs.ld --defsym=is_riscv=0 --defsym=is_64_bit=1
+
+//#Config:nophdrs-32bit:nophdrs-base
+//#SkipArch:i386
+//#LinkArgs:-shared -z now -T ./linker-script-phdrs.ld --defsym=is_riscv=0 --defsym=is_64_bit=0
 
 //#AbstractConfig:riscv:nophdrs-base
 //#ReferenceLinkers:bfd,lld

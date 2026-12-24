@@ -12147,15 +12147,6 @@ impl PlatformKind {
     }
 
     fn default_architectures(self) -> Vec<Architecture> {
-        if self == PlatformKind::Elf {
-            // TODO: disable running tests on i386 by default for now, until sufficient support
-            // for it exists.
-            return ALL_ARCHITECTURES
-                .iter()
-                .copied()
-                .filter(|&arch| arch != Architecture::I386)
-                .collect();
-        }
         self.supported_architectures().to_owned()
     }
 
