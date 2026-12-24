@@ -14,11 +14,11 @@
 //#LinkArgs:-no-pie
 
 //#Config:default-64:default
-//#SkipArch: ppc64le,riscv32
+//#SkipArch: ppc64le,riscv32,i386
 //#ExpectLoadAlignment:0x8 0x20
 
 //#Config:default-32:default
-//#Arch: riscv32
+//#Arch: riscv32,i386
 //#ExpectLoadAlignment:0x4 0x20
 
 //#Config:warn-max-page-size:default-base

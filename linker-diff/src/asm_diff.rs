@@ -3840,7 +3840,7 @@ impl<'data> AddressIndex<'data> {
 
         let entry_length = section.elf_section_header().sh_entsize(e).into() as usize;
 
-        if ![0, 8, 0x10].contains(&entry_length) {
+        if ![0, 4, 8, 0x10].contains(&entry_length) {
             bail!("{section_name} has unrecognised entry length {entry_length}");
         }
 
