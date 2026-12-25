@@ -1,6 +1,6 @@
 SECTIONS {
     /DISCARD/ : {
-        *(.text)
+        *(.text*)
         *(.discard_before)
         *(.discard_after)
     }

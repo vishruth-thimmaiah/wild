@@ -20,7 +20,7 @@
 
 //#Config:gcc-tls-desc-desc:gcc-tls-desc-base
 //#CompArgs:-mtls-dialect=desc -fPIC
-//#SkipArch: x86_64,riscv64,ppc64le,riscv32
+//#SkipArch: x86_64,riscv64,ppc64le,riscv32,i386
 //#LinkArgs:-pie
 
 //#Config:gcc-tls-desc-pie:gcc-tls-desc-base

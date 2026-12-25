@@ -8,6 +8,7 @@
 //#ReferenceLinkers:bfd,lld
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 //#DiffIgnore:section.rodata
 
 //#Config:plt:default

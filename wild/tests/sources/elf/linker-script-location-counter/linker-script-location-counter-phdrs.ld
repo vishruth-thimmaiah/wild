@@ -35,6 +35,14 @@ SECTIONS
         KEEP(*(.bss))
     } :data
 
+    .got : {
+        *(.got)
+    }
+
+    .got.plt : {
+        *(.got.plt)
+    }
+
     .eh_frame : {
         KEEP(*(.eh_frame))
     } :rodata

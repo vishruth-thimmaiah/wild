@@ -7,10 +7,12 @@
 
 //#Config:ld:default
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 
 //#Config:lld:default
 //#ReferenceLinkers:lld
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 
 int compute_value32(void);
 int non_ifunc(void);

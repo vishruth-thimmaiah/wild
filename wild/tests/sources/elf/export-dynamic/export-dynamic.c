@@ -63,10 +63,11 @@
 // We're linking different .so files, so this is expected.
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 //#DiffIgnore:file-header.entry
 //#ReferenceLinkers:bfd,lld
-//#CompArgs:-fPIE
-//#CompSoArgs:-fPIE
+//#CompArgs:-fPIC
+//#CompSoArgs:-fPIC
 
 void foo(void) {};
 void bar(void) {};

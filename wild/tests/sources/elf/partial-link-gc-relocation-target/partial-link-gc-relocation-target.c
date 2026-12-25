@@ -18,6 +18,7 @@
 //#ExpectSection:.text.feature_leaf
 //#ExpectSection:.text.local_helper
 //#ExpectSection:.data.feature_data
+//#SkipArch:i386
 //#ExpectSection:.rela.text.feature_value
 //#NoSym:dead_feature
 //#NoSym:dead_data

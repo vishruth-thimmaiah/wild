@@ -29,6 +29,14 @@ SECTIONS
         KEEP(*(.bss))
     }
 
+    .got : {
+        *(.got)
+    }
+
+    .got.plt : {
+        *(.got.plt)
+    }
+
     /DISCARD/ : {
         *(.foo.first)
         *(.foo.second)

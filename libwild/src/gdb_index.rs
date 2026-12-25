@@ -673,26 +673,39 @@ fn build_section_cu_map<C: ElfClass>(
 
     let mut map: HashMap<usize, u32> = HashMap::new();
 
+    let mut record = |offset: u64, sym_idx: Option<object::SymbolIndex>| -> Result {
+        let Some(sym_idx) = sym_idx else {
+            return Ok(());
+        };
+        let symbol = object.symbol(sym_idx)?;
+        let Some(sec_idx) = object.symbol_section(symbol, sym_idx)? else {
+            return Ok(());
+        };
+        // Only record the first mapping for each section (a CU may reference the same
+        // section many times via line tables, address ranges, etc.).
+        if map.contains_key(&sec_idx.0) {
+            return Ok(());
+        }
+        // Find which CU this relocation offset belongs to.
+        if let Some(local_cu) = cu_index_for_offset(&boundaries, offset) {
+            map.insert(sec_idx.0, local_cu);
+        }
+        Ok(())
+    };
+
     if let Some((relas, _)) = rela_header.rela(object::LittleEndian, object.data)? {
         for rela in relas {
-            let offset = object::read::elf::Rela::r_offset(rela, object::LittleEndian);
-            let Some(sym_idx) = object::read::elf::Rela::symbol(rela, object::LittleEndian, false)
-            else {
-                continue;
-            };
-            let symbol = object.symbol(sym_idx)?;
-            let Some(sec_idx) = object.symbol_section(symbol, sym_idx)? else {
-                continue;
-            };
-            // Only record the first mapping for each section (a CU may reference the same
-            // section many times via line tables, address ranges, etc.).
-            if map.contains_key(&sec_idx.0) {
-                continue;
-            }
-            // Find which CU this relocation offset belongs to.
-            if let Some(local_cu) = cu_index_for_offset(&boundaries, offset.into()) {
-                map.insert(sec_idx.0, local_cu);
-            }
+            record(
+                object::read::elf::Rela::r_offset(rela, object::LittleEndian).into(),
+                object::read::elf::Rela::symbol(rela, object::LittleEndian, false),
+            )?;
+        }
+    } else if let Some((rels, _)) = rela_header.rel(object::LittleEndian, object.data)? {
+        for rel in rels {
+            record(
+                object::read::elf::Rel::r_offset(rel, object::LittleEndian).into(),
+                object::read::elf::Rel::symbol(rel, object::LittleEndian),
+            )?;
         }
     }
 

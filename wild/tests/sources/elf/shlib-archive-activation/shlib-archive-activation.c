@@ -6,7 +6,9 @@
 //#Object:runtime.c
 //#Mode:dynamic
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:.dynamic.DT_NEEDED
 
 //#Config:archive:default

@@ -4,6 +4,7 @@
 //#RunEnabled:false
 //#Object:runtime.c
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 //#Mode:dynamic
 //#CompArgs:-fPIE
 

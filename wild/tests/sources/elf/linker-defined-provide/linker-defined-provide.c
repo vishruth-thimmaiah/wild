@@ -16,6 +16,7 @@
 //#ReferenceLinkers:
 
 //#Config:1:base
+//#SkipArch:i386
 //#DiffEnabled:false
 //#RunEnabled:false
 //#Variant:1

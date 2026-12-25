@@ -25,5 +25,5 @@ foo:
 	.type	bar, @object
 
 	.section	.extra,"R",@progbits
-	.8byte	foo
-	.8byte  bar
+	.dc.a	foo
+	.dc.a	bar

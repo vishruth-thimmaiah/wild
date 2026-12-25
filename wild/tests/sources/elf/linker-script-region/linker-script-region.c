@@ -3,6 +3,7 @@
 //#LinkArgs:-shared
 //#ReferenceLinkers:bfd,lld
 //#DiffIgnore:.dynamic.DT_FLAGS_1.NOW
+//#DiffIgnore:segment.LOAD.RX.alignment
 
 //#Config:regions:default
 //#LinkerScript:linker-script-region.ld

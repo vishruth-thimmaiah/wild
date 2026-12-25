@@ -14,6 +14,9 @@
 //#LinkArgs:-shared -z now
 //#CompArgs:-fPIC -DSHARED
 //#RunEnabled:false
+//#DiffIgnore:.dynamic.DT_REL
+//#DiffIgnore:.dynamic.DT_RELENT
+//#DiffIgnore:section.rel.dyn
 
 #include "../common/ptr_black_box.h"
 #include "../common/runtime.h"

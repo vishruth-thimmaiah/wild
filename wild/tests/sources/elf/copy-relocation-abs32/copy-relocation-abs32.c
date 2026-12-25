@@ -16,7 +16,7 @@ __asm__(
     "p: .long v\n"
     ".balign 8\n"
     ".globl full_p\n"
-    "full_p: .quad v\n"
+    "full_p: .dc.a v\n"
     ".popsection\n");
 
 extern uint32_t p;

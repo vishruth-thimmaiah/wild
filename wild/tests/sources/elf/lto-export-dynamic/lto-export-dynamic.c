@@ -18,7 +18,9 @@
 //#DiffIgnore:dynsym.__bss_start__.section
 //#DiffIgnore:dynsym.__end__.section
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:file-header.entry
 //#SkipArch:loongarch64
 
@@ -120,7 +122,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIE
 //#Archive:lto-export-dynamic-def.c:-flto -O2
@@ -136,7 +140,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIE
 //#Archive:lto-export-dynamic-def.c:-flto -O2
@@ -150,7 +156,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIE
 //#Archive:lto-export-dynamic-def.c:-flto -O2
@@ -164,7 +172,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIE
 //#Object:lto-export-dynamic-def.c:-flto -O2
@@ -178,7 +188,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIC
 //#Archive:lto-export-dynamic-def.c:-flto -O2 -fPIC
@@ -195,7 +207,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIC
 //#Archive:lto-export-dynamic-def.c:-flto -O2 -fPIC
@@ -210,7 +224,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIC
 //#Archive:lto-export-dynamic-def.c:-flto -O2 -fPIC
@@ -227,7 +243,9 @@
 //#CompArgs:-flto -O2
 //#Object:runtime.c:-fno-lto
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.got.plt.entsize
 //#CompArgs:-fPIE
 //#Archive:lto-export-dynamic-def.c:-flto -O2

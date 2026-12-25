@@ -3,6 +3,7 @@
 //#RunEnabled:false
 
 //#Config:partial:common
+//#SkipArch:i386
 //#Object:shf-exclude-relocatable-keep.s
 //#Object:shf-exclude-relocatable-drop.s
 //#Object:shf-exclude-relocatable-ref.s

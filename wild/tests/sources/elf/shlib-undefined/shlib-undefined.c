@@ -6,7 +6,9 @@
 //#Mode:dynamic
 //#RunEnabled:false
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:.dynamic.DT_NEEDED
 // Ignore a few things that lld does differently.
 //#DiffIgnore:section.relro_padding

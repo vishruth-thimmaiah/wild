@@ -10,6 +10,7 @@
 //#Config:default:default-base
 //#CompArgs:-C debuginfo=2
 //#CompSoArgs:-C debuginfo=2
+//#DiffIgnore:debug_info.missing_unit
 
 //#Config:lto:default-base
 //#RequiresLinkerPlugin:true

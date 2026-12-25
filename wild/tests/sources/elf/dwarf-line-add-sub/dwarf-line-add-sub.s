@@ -26,5 +26,5 @@ _start:
         nop
         .loc 1 42
         nop
-        .8byte undefined
+        .dc.a undefined
 .size _start, .-_start

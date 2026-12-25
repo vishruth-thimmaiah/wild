@@ -30,7 +30,7 @@
 //#Object:tls-variant-1.c
 //#Object:tls-variant-2.c:-ftls-model=global-dynamic -mtls-dialect=trad
 //#Object:tls-variant-3.c:-ftls-model=initial-exec -mtls-dialect=trad
-//#SkipArch: x86_64,riscv64,ppc64le,riscv32
+//#SkipArch: x86_64,riscv64,ppc64le,riscv32,i386
 //#LinkArgs:-pie
 
 //#Config:gcc-shared-tls-trad:default
@@ -39,7 +39,7 @@
 //#CompArgs:-fpic
 //#CompSoArgs:-fpic
 //#Shared:tls-variant-1.c,tls-variant-2.c:-ftls-model=global-dynamic -mtls-dialect=trad,tls-variant-3.c:-ftls-model=initial-exec -mtls-dialect=trad
-//#SkipArch: x86_64
+//#SkipArch: x86_64,i386
 //#RequiresCompilerFlags:-mtls-dialect=trad
 // Similarly to Mold, Wild also sets STATIC_TLS flag.
 //#DiffIgnore:.dynamic.DT_FLAGS.STATIC_TLS

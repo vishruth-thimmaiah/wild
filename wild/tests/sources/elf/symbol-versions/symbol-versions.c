@@ -3,6 +3,8 @@
 //#DiffIgnore:.dynamic.DT_FLAGS*
 //#DiffIgnore:.dynamic.DT_RELA
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_REL
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:file-header.entry
 //#Object:runtime.c
 
@@ -19,18 +21,18 @@
 //#LinkArgs:--undefined-version
 //#TestUpdateInPlace:true
 //#LinkArgs:--shared --version-script=./symbol-versions-script.map
-//#CompArgs:-fPIE
+//#CompArgs:-fPIC
 
 //#Config:verdef-1:verdef
 //#LinkArgs:--undefined-version
 //#LinkArgs:--shared --soname=symbol-versions.so --version-script=./symbol-versions-script.map
-//#CompArgs:-fPIE
+//#CompArgs:-fPIC
 
 //#Config:multiple-parents:verdef
 // LLD only accepts a single parent per version.
 //#ReferenceLinkers:bfd
 //#LinkArgs:--shared --version-script=./multiple-parents.map
-//#CompArgs:-fPIE
+//#CompArgs:-fPIC
 
 //#Config:verdef-lto:verdef
 // LLD does not support GCC LTO plugins.
@@ -40,14 +42,14 @@
 //#CompArgs:-flto -znow
 //#LinkArgs:--shared -Wl,--version-script=./symbol-versions-script.map -flto
 //#DiffIgnore:eh_frame
-//#CompArgs:-fPIE
+//#CompArgs:-fPIC
 
 //#Config:with-escaping:verdef
 //#Object:escaped-glob.c
 // LLD treats the backslash in this exact version-script name literally.
 //#ReferenceLinkers:bfd
 //#LinkArgs:--shared --version-script=./symbol-versions-with-escaping.map
-//#CompArgs:-fPIE
+//#CompArgs:-fPIC
 //#ExpectSym:xfoobarx section=".text"
 //#ExpectSym:pre*post section=".text"
 //#ExpectSym:preapost section=".text"

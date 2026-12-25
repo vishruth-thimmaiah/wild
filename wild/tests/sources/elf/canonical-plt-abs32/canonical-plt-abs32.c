@@ -18,7 +18,7 @@ __asm__(
     "p: .long f\n"
     ".balign 8\n"
     ".globl full_p\n"
-    "full_p: .quad f\n"
+    "full_p: .dc.a f\n"
     ".popsection\n");
 
 typedef int (*Function)(void);

@@ -16,7 +16,9 @@
 //#TestUpdateInPlace:true
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#CompArgs:-fPIE
 //#LinkArgs:-no-pie
 

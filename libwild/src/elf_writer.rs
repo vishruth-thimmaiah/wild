@@ -3087,6 +3087,20 @@ fn relocate_section<'data, C: ElfClass, A: Arch<Platform = elf::Elf<C>>>(
     trace: &TraceOutput,
 ) -> Result {
     let part_id = object.section_part_id(section_index, &layout.symbol_db.section_part_ids);
+    if out.is_empty()
+        && layout
+            .output_sections
+            .output_info(
+                layout
+                    .output_sections
+                    .primary_output_section(part_id.output_section_id::<elf::Elf<C>>()),
+            )
+            .section_attributes
+            .ty
+            == sht::NOBITS
+    {
+        return Ok(());
+    }
     // We need to reverse the contents and adjust relocations because .ctors/.dtors are executed in
     // reverse order while .init_array/.fini_array are executed in forward order.
     if should_reverse_contents(

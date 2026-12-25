@@ -2,7 +2,9 @@
 // LLD writes unversioned names in .symtab for these .symver aliases.
 //#ReferenceLinkers:bfd
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#CompArgs:-fPIC
 //#RunEnabled:false
 //#LinkArgs:--shared --version-script=./symbol-versions-script.map -z now

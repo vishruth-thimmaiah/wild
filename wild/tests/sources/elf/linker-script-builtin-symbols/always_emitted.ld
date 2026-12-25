@@ -7,5 +7,8 @@ ASSERT(__fini_array_start >= 0, "__fini_array_start is not defined")
 ASSERT(__fini_array_end >= 0, "__fini_array_end is not defined")
 ASSERT(__preinit_array_start >= 0, "__preinit_array_start is not defined")
 ASSERT(__preinit_array_end >= 0, "__preinit_array_end is not defined")
-ASSERT(__rela_iplt_start >= 0, "__rela_iplt_start is not defined")
-ASSERT(__rela_iplt_end >= 0, "__rela_iplt_end is not defined")
+
+is_rel = DEFINED(__rel_iplt_start);
+
+ASSERT(is_rel ? __rel_iplt_start >= 0 : __rela_iplt_start >= 0, "__rela_iplt_start/__rela_iplt_start is not defined")
+ASSERT(is_rel ? __rel_iplt_end >= 0 : __rela_iplt_end >= 0, "__rela_iplt_end/__rela_iplt_end is not defined")

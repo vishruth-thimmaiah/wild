@@ -12,7 +12,9 @@
 //#WildExtraLinkArgs:--threads=1
 //#TestUpdateInPlace:true
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.gnu.version_d.alignment
 //#DiffIgnore:version_d.verdef_1
 //#CompArgs:-fPIE

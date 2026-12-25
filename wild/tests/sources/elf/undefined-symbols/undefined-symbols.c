@@ -1,6 +1,7 @@
 //#AbstractConfig:default
 //#ReferenceLinkers:bfd,lld
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 //#DiffIgnore:file-header.entry
 
 //#Config:shared-lib:default
