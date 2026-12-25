@@ -148,6 +148,82 @@ impl crate::platform::Arch for ElfI386 {
         let offset = offset_in_section as usize;
 
         match relocation_kind {
+            object::elf::R_386_GOT32X
+                if !interposable
+                    && offset >= 2
+                    && section_bytes.get(offset - 2) == Some(&0x8b) =>
+            {
+                let modrm = *section_bytes.get(offset - 1)?;
+                let is_abs_got = (modrm & 0xc7) == 0x5;
+                if is_abs_got && output_kind.has_fixed_load_address() {
+                    Some(Relaxation {
+                        kind: RelaxationKind::MovGotToAbsolute,
+                        rel_info: rel_info(object::elf::R_386_32),
+                        mandatory: false,
+                    })
+                } else if (modrm & 0xc0) == 0x80 {
+                    if output_kind.has_fixed_load_address() {
+                        Some(Relaxation {
+                            kind: RelaxationKind::MovGotToAbsolute,
+                            rel_info: rel_info(object::elf::R_386_32),
+                            mandatory: false,
+                        })
+                    } else {
+                        Some(Relaxation {
+                            kind: RelaxationKind::MovGotToLea,
+                            rel_info: rel_info(object::elf::R_386_GOTOFF),
+                            mandatory: false,
+                        })
+                    }
+                } else {
+                    None
+                }
+            }
+            object::elf::R_386_GOT32X
+                if !interposable
+                    && offset >= 2
+                    && output_kind.has_fixed_load_address()
+                    && matches!(section_bytes.get(offset - 2), Some(0x03 | 0x3b)) =>
+            {
+                let modrm = *section_bytes.get(offset - 1)?;
+                if (modrm & 0xc7) == 0x5 || (modrm & 0xc0) == 0x80 {
+                    let kind = match section_bytes[offset - 2] {
+                        0x03 => RelaxationKind::AddGotToAbsolute,
+                        0x3b => RelaxationKind::CmpGotToAbsolute,
+                        _ => unreachable!(),
+                    };
+                    Some(Relaxation {
+                        kind,
+                        rel_info: rel_info(object::elf::R_386_32),
+                        mandatory: false,
+                    })
+                } else {
+                    None
+                }
+            }
+            object::elf::R_386_GOT32X
+                if !interposable
+                    && offset >= 2
+                    && section_bytes.get(offset - 2) == Some(&0xff) =>
+            {
+                let (kind, r_type) = match section_bytes.get(offset - 1)? {
+                    0x15 | 0x90..=0x97 => {
+                        (RelaxationKind::CallGotToRelative, object::elf::R_386_PC32)
+                    }
+                    0x25 | 0xa0..=0xa7 => {
+                        (RelaxationKind::JmpGotToRelative, object::elf::R_386_PC32)
+                    }
+                    0xb0..=0xb7 if output_kind.has_fixed_load_address() => {
+                        (RelaxationKind::PushGotToAbsolute, object::elf::R_386_32)
+                    }
+                    _ => return None,
+                };
+                Some(Relaxation {
+                    kind,
+                    rel_info: rel_info(r_type),
+                    mandatory: false,
+                })
+            }
             object::elf::R_386_PLT32 if !interposable => Some(Relaxation {
                 kind: RelaxationKind::NoOp,
                 rel_info: rel_info(object::elf::R_386_PC32),
