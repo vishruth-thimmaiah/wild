@@ -41,6 +41,13 @@ impl Arch for I386 {
             },
             RelaxationKind::TlsIeToLeMovEax => RelaxationByteRange::new(1, 5),
             RelaxationKind::TlsIeToLeMovReg
+            | RelaxationKind::MovGotToAbsolute
+            | RelaxationKind::MovGotToLea
+            | RelaxationKind::CallGotToRelative
+            | RelaxationKind::JmpGotToRelative
+            | RelaxationKind::AddGotToAbsolute
+            | RelaxationKind::CmpGotToAbsolute
+            | RelaxationKind::PushGotToAbsolute
             | RelaxationKind::TlsIeToLeAddReg
             | RelaxationKind::TlsGotIeToLeAddToLea
             | RelaxationKind::TlsGotDescToLe
@@ -84,6 +91,15 @@ impl Arch for I386 {
 
         if section_kind == object::SectionKind::Text {
             match r_type.0 {
+                object::elf::R_386_GOT32X => {
+                    relax(RelaxationKind::MovGotToAbsolute, object::elf::R_386_32);
+                    relax(RelaxationKind::MovGotToLea, object::elf::R_386_GOTOFF);
+                    relax(RelaxationKind::CallGotToRelative, object::elf::R_386_PC32);
+                    relax(RelaxationKind::JmpGotToRelative, object::elf::R_386_PC32);
+                    relax(RelaxationKind::AddGotToAbsolute, object::elf::R_386_32);
+                    relax(RelaxationKind::CmpGotToAbsolute, object::elf::R_386_32);
+                    relax(RelaxationKind::PushGotToAbsolute, object::elf::R_386_32);
+                }
                 object::elf::R_386_PLT32 => {
                     relax(RelaxationKind::NoOp, object::elf::R_386_PC32);
                 }

@@ -10,6 +10,27 @@ pub enum RelaxationKind {
     /// Leave the instruction alone. Used when we only want to change the kind of relocation used.
     NoOp,
 
+    /// `movl foo@GOT, %reg` / `movl foo@GOT(%ebx), %reg` (0x8b modrm) -> `movl $foo, %reg` (0xc7 0xc0|reg).
+    MovGotToAbsolute,
+
+    /// `movl foo@GOT(%ebx), %reg` (0x8b modrm) -> `leal foo@GOTOFF(%ebx), %reg` (0x8d modrm).
+    MovGotToLea,
+
+    /// `calll *foo@GOT` (0xff 0x15) -> `addr32 call foo` (0x67 0xe8).
+    CallGotToRelative,
+
+    /// `jmpl *foo@GOT` (0xff 0x25) -> `jmp foo; nop` (0xe9 rel32 0x90).
+    JmpGotToRelative,
+
+    /// `addl foo@GOT(%ebx), %reg` (0x03 modrm) -> `addl $foo, %reg` (0x81 0xc0|reg).
+    AddGotToAbsolute,
+
+    /// `cmpl foo@GOT(%ebx), %reg` (0x3b modrm) -> `cmpl $foo, %reg` (0x81 0xf8|reg).
+    CmpGotToAbsolute,
+
+    /// `pushl foo@GOT(%ebx)` (0xff 0xb0..0xb7) -> `cs pushl $foo` (0x2e 0x68).
+    PushGotToAbsolute,
+
     /// `movl foo@indntpoff, %eax` (0xa1) -> `movl $foo, %eax` (0xb8).
     TlsIeToLeMovEax,
 
@@ -49,10 +70,43 @@ pub enum RelaxationKind {
 }
 
 impl RelaxationKind {
-    pub fn apply(self, section_bytes: &mut [u8], offset_in_section: &mut u64, _addend: &mut i64) {
+    pub fn apply(self, section_bytes: &mut [u8], offset_in_section: &mut u64, addend: &mut i64) {
         let offset = *offset_in_section as usize;
         match self {
             RelaxationKind::NoOp => {}
+            RelaxationKind::MovGotToAbsolute => {
+                let reg = (section_bytes[offset - 1] >> 3) & 7;
+                section_bytes[offset - 2] = 0xc7;
+                section_bytes[offset - 1] = 0xc0 | reg;
+            }
+            RelaxationKind::MovGotToLea => {
+                section_bytes[offset - 2] = 0x8d;
+            }
+            RelaxationKind::CallGotToRelative => {
+                section_bytes[offset - 2] = 0x67;
+                section_bytes[offset - 1] = 0xe8;
+                *addend -= 4;
+            }
+            RelaxationKind::JmpGotToRelative => {
+                section_bytes[offset - 2] = 0xe9;
+                section_bytes[offset + 3] = 0x90;
+                *offset_in_section -= 1;
+                *addend -= 4;
+            }
+            RelaxationKind::AddGotToAbsolute => {
+                let reg = (section_bytes[offset - 1] >> 3) & 7;
+                section_bytes[offset - 2] = 0x81;
+                section_bytes[offset - 1] = 0xc0 | reg;
+            }
+            RelaxationKind::CmpGotToAbsolute => {
+                let reg = (section_bytes[offset - 1] >> 3) & 7;
+                section_bytes[offset - 2] = 0x81;
+                section_bytes[offset - 1] = 0xf8 | reg;
+            }
+            RelaxationKind::PushGotToAbsolute => {
+                section_bytes[offset - 2] = 0x2e;
+                section_bytes[offset - 1] = 0x68;
+            }
             RelaxationKind::TlsIeToLeMovEax => {
                 section_bytes[offset - 1] = 0xb8;
             }
