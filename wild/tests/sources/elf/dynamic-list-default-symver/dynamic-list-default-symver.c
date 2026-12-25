@@ -11,6 +11,7 @@
 //#LinkSoArgs:--dynamic-list=./exact.list
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 //#DiffIgnore:.dynamic.DT_JMPREL
 //#DiffIgnore:.dynamic.DT_PLTRELSZ
 //#DiffIgnore:.dynamic.DT_PLTGOT

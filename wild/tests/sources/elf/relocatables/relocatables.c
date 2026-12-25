@@ -9,7 +9,7 @@
 
 //#Config:reloc_output
 //#CompArgs:-fPIE -ffunction-sections
-//#SkipArch:riscv64
+//#SkipArch:riscv64,i386
 //#ReferenceLinkers:bfd,lld
 //#Relocatable:relocatable-1.c,relocatable-2.c
 //#RunEnabled:false

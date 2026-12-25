@@ -10,8 +10,11 @@
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#DiffIgnore:section.got
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:rel.undefined-weak.dynamic.R_X86_64_GLOB_DAT
+//#DiffIgnore:rel.reference_failed.R_386_PLT32
 //#CompArgs:-fPIE
 //#CompSoArgs:-fPIE
 //#LinkArgs:-no-pie

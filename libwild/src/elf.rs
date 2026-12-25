@@ -1849,12 +1849,22 @@ impl<C: ElfClass> platform::Platform for Elf<C> {
         // to call the resolver functions without taking into account that the binary has been
         // relocated.
         if output_kind != OutputKind::StaticExecutable(RelocationModel::PositionIndependent) {
-            symbols
-                .section_start(output_section_id::RELA_PLT, "__rela_iplt_start")
-                .hide();
-            symbols
-                .section_end(output_section_id::RELA_PLT, "__rela_iplt_end")
-                .hide();
+            let (iplt_section, iplt_start, iplt_end) = if args.architecture() == Architecture::I386
+            {
+                (
+                    output_section_id::REL_PLT,
+                    "__rel_iplt_start",
+                    "__rel_iplt_end",
+                )
+            } else {
+                (
+                    output_section_id::RELA_PLT,
+                    "__rela_iplt_start",
+                    "__rela_iplt_end",
+                )
+            };
+            symbols.section_start(iplt_section, iplt_start).hide();
+            symbols.section_end(iplt_section, iplt_end).hide();
         }
 
         symbols

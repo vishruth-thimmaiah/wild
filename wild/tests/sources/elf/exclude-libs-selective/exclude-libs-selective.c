@@ -5,7 +5,9 @@
 //#Archive:exclude-libs-selective-excluded.c
 //#Archive:exclude-libs-selective-included.c
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#ExpectDynSym:included_fn
 //#NoDynSym:excluded_fn
 //#CompArgs:-fPIE

@@ -8,7 +8,9 @@
 //#Shared:shared-s1.c
 //#Archive:shared-a1.c,shared-a2.c
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#ExpectDynSym:foo
 //#ExpectDynSym:call_bar1

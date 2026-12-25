@@ -104,6 +104,7 @@
 //#ExpectSym:_start
 //#ExpectSym:exit_syscall
 //#NoSym:runtime_init
+//#DiffIgnore:rel.extra-symbol._GLOBAL_OFFSET_TABLE_
 //#CompArgs:-fPIE
 //#LinkArgs:-no-pie
 

@@ -4,7 +4,9 @@
 //#Archive:exclude-libs-single-1.c
 //#ExpectDynSym:foo
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#CompArgs:-fPIE
 
 extern int foo(void);

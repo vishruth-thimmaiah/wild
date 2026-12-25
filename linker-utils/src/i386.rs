@@ -10,7 +10,8 @@ pub enum RelaxationKind {
     /// Leave the instruction alone. Used when we only want to change the kind of relocation used.
     NoOp,
 
-    /// `movl foo@GOT, %reg` / `movl foo@GOT(%ebx), %reg` (0x8b modrm) -> `movl $foo, %reg` (0xc7 0xc0|reg).
+    /// `movl foo@GOT, %reg` / `movl foo@GOT(%ebx), %reg` (0x8b modrm) -> `movl $foo, %reg` (0xc7
+    /// 0xc0|reg).
     MovGotToAbsolute,
 
     /// `movl foo@GOT(%ebx), %reg` (0x8b modrm) -> `leal foo@GOTOFF(%ebx), %reg` (0x8d modrm).
@@ -43,12 +44,12 @@ pub enum RelaxationKind {
     /// `addl foo@gotntpoff(%ebx), %reg` (0x03) -> `leal foo(%reg), %reg` (0x8d 0x80|(reg<<3)|reg).
     TlsGotIeToLeAddToLea,
 
-    /// `leal x@tlsgd(,%ebx,1), %eax; call ___tls_get_addr@plt` (or `leal x@tlsgd(%reg), %eax; call *___tls_get_addr@got(%reg)`)
-    /// -> `movl %gs:0, %eax; subl $x@tpoff, %eax`.
+    /// `leal x@tlsgd(,%ebx,1), %eax; call ___tls_get_addr@plt` (or `leal x@tlsgd(%reg), %eax; call
+    /// *___tls_get_addr@got(%reg)`) -> `movl %gs:0, %eax; subl $x@tpoff, %eax`.
     TlsGdToLe,
 
-    /// `leal x@tlsgd(,%ebx,1), %eax; call ___tls_get_addr@plt` (or `leal x@tlsgd(%reg), %eax; call *___tls_get_addr@got(%reg)`)
-    /// -> `movl %gs:0, %eax; addl x@gotntpoff(%ebx), %eax`.
+    /// `leal x@tlsgd(,%ebx,1), %eax; call ___tls_get_addr@plt` (or `leal x@tlsgd(%reg), %eax; call
+    /// *___tls_get_addr@got(%reg)`) -> `movl %gs:0, %eax; addl x@gotntpoff(%ebx), %eax`.
     TlsGdToIe,
 
     /// `leal x(%reg), %eax; call ___tls_get_addr@plt`

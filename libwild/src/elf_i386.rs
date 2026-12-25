@@ -36,10 +36,6 @@ impl crate::platform::Arch for ElfI386 {
         object::elf::EM_386
     }
 
-    fn ifunc_address_uses_plt(output_kind: OutputKind) -> bool {
-        output_kind.is_executable()
-    }
-
     #[inline(always)]
     fn relocation_from_raw(
         r_type: <Self::Platform as Platform>::RelocationInfo,
@@ -149,9 +145,7 @@ impl crate::platform::Arch for ElfI386 {
 
         match relocation_kind {
             object::elf::R_386_GOT32X
-                if !interposable
-                    && offset >= 2
-                    && section_bytes.get(offset - 2) == Some(&0x8b) =>
+                if !interposable && offset >= 2 && section_bytes.get(offset - 2) == Some(&0x8b) =>
             {
                 let modrm = *section_bytes.get(offset - 1)?;
                 let is_abs_got = (modrm & 0xc7) == 0x5;
@@ -168,12 +162,14 @@ impl crate::platform::Arch for ElfI386 {
                             rel_info: rel_info(object::elf::R_386_32),
                             mandatory: false,
                         })
-                    } else {
+                    } else if !flags.is_undefined_weak() && !flags.is_absolute() {
                         Some(Relaxation {
                             kind: RelaxationKind::MovGotToLea,
                             rel_info: rel_info(object::elf::R_386_GOTOFF),
                             mandatory: false,
                         })
+                    } else {
+                        None
                     }
                 } else {
                     None
@@ -202,9 +198,7 @@ impl crate::platform::Arch for ElfI386 {
                 }
             }
             object::elf::R_386_GOT32X
-                if !interposable
-                    && offset >= 2
-                    && section_bytes.get(offset - 2) == Some(&0xff) =>
+                if !interposable && offset >= 2 && section_bytes.get(offset - 2) == Some(&0xff) =>
             {
                 let (kind, r_type) = match section_bytes.get(offset - 1)? {
                     0x15 | 0x90..=0x97 => {
@@ -270,22 +264,24 @@ impl crate::platform::Arch for ElfI386 {
                 if section_bytes.len() < start + 12 {
                     return None;
                 }
-                if !interposable {
-                    Some(Relaxation {
-                        kind: RelaxationKind::TlsGdToLe,
-                        rel_info: rel_info(object::elf::R_386_TLS_LE_32),
-                        mandatory: output_kind.is_static_executable(),
-                    })
-                } else {
+                if interposable {
                     Some(Relaxation {
                         kind: RelaxationKind::TlsGdToIe,
                         rel_info: rel_info(object::elf::R_386_TLS_GOTIE),
                         mandatory: false,
                     })
+                } else {
+                    Some(Relaxation {
+                        kind: RelaxationKind::TlsGdToLe,
+                        rel_info: rel_info(object::elf::R_386_TLS_LE_32),
+                        mandatory: output_kind.is_static_executable(),
+                    })
                 }
             }
             object::elf::R_386_TLS_LDM
-                if output_kind.is_executable() && offset >= 2 && section_bytes.len() >= offset + 10 =>
+                if output_kind.is_executable()
+                    && offset >= 2
+                    && section_bytes.len() >= offset + 10 =>
             {
                 let kind = if section_bytes.get(offset + 4) == Some(&0xe8) {
                     RelaxationKind::TlsLdToLePlt
@@ -305,22 +301,24 @@ impl crate::platform::Arch for ElfI386 {
                         Some(&[0x8d, modrm]) if (modrm & 0xc0) == 0x80
                     ) =>
             {
-                if !interposable {
-                    Some(Relaxation {
-                        kind: RelaxationKind::TlsGotDescToLe,
-                        rel_info: rel_info(object::elf::R_386_TLS_LE),
-                        mandatory: output_kind.is_static_executable(),
-                    })
-                } else {
+                if interposable {
                     Some(Relaxation {
                         kind: RelaxationKind::TlsGotDescToIe,
                         rel_info: rel_info(object::elf::R_386_TLS_GOTIE),
                         mandatory: false,
                     })
+                } else {
+                    Some(Relaxation {
+                        kind: RelaxationKind::TlsGotDescToLe,
+                        rel_info: rel_info(object::elf::R_386_TLS_LE),
+                        mandatory: output_kind.is_static_executable(),
+                    })
                 }
             }
             object::elf::R_386_TLS_DESC_CALL
-                if !interposable && output_kind.is_executable() && section_bytes.len() >= offset + 2 =>
+                if !interposable
+                    && output_kind.is_executable()
+                    && section_bytes.len() >= offset + 2 =>
             {
                 Some(Relaxation {
                     kind: RelaxationKind::TlsDescCallToNop,

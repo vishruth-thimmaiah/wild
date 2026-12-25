@@ -27,7 +27,9 @@
 //#LinkArgs:--no-as-needed
 //#ExpectDynSym:prov
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 
 //#Config:shared
 //#CompArgs:-fPIC -DNO_RUNTIME
@@ -37,7 +39,9 @@
 //#ExpectDynSym:prov
 //#ReferenceLinkers:bfd,lld
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 
 #ifdef NO_RUNTIME
 void runtime_init(void) {}

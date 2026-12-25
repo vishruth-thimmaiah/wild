@@ -70,7 +70,7 @@
 //#ExpectErrorWild:Missing LOAD PHDR in linker script
 
 //#Config:with-pt-phdr:default
-//#SkipArch:riscv64,riscv32
+//#SkipArch:riscv64,riscv32,i386
 // If the linker script intentionally emits overlapping segments, we need to skip the overlap check.
 //#SkipOverlapSegmentsCheck:true
 //#ExpectProgramHeader:PHDR sections=[],offset=0x0,mem-size=0x40
@@ -81,9 +81,25 @@
 //#ExpectProgramHeader:TLS flags=R,sections=[],offset=0x0,mem-size=0x200
 //#LinkArgs:-shared -z now -T ./linker-script-phdrs-with-pt-phdr.ld
 
+//#Config:with-pt-phdr-i386:default
+//#Arch:i386
+//#SkipOverlapSegmentsCheck:true
+//#ExpectProgramHeader:PHDR sections=[],offset=0x0,mem-size=0x34
+//#ExpectProgramHeader:PHDR sections=[],offset=0x34,mem-size=0x100
+//#ExpectProgramHeader:LOAD sections=[],offset=0x0,mem-size=0x134
+//#ExpectProgramHeader:LOAD flags=RX,sections=[.text,*],offset=0x0
+//#ExpectProgramHeader:LOAD flags=RW,sections=[.bss,*],offset=0x0
+//#ExpectProgramHeader:TLS flags=R,sections=[],offset=0x0,mem-size=0x134
+//#LinkArgs:-shared -z now -T ./linker-script-phdrs-with-pt-phdr.ld
+
 //#Config:hdr-only-load:default
-//#SkipArch:riscv64,riscv32
+//#SkipArch:riscv64,riscv32,i386
 //#ExpectProgramHeader:LOAD flags=R,sections=[],offset=0x0,mem-size=0x190
+//#LinkArgs:-shared -z now -T ./linker-script-phdrs-hdr-only-load.ld
+
+//#Config:hdr-only-load-i386:default
+//#Arch:i386
+//#ExpectProgramHeader:LOAD flags=R,sections=[],offset=0x0,mem-size=0xf4
 //#LinkArgs:-shared -z now -T ./linker-script-phdrs-hdr-only-load.ld
 
 //#Config:discontinuous-hdr:default

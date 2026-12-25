@@ -11,6 +11,12 @@ int black_box(int input) {
   __asm__ __volatile__("nop" : "+r"(rdi));
   return rdi;
 }
+#elif defined(__i386__)
+int black_box(int input) {
+  register int eax __asm__("eax") = input;
+  __asm__ __volatile__("nop" : "+r"(eax));
+  return eax;
+}
 #elif defined(__aarch64__)
 int black_box(int input) {
   register int w0 __asm__("w0") = input;

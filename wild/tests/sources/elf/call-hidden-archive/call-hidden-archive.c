@@ -9,6 +9,7 @@
 //#Archive:call-hidden-archive-archive.c
 //#SoSingleLinker:ld
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 //#CompArgs:-fPIE
 //#CompSoArgs:-fPIE
 //#LinkArgs:-no-pie

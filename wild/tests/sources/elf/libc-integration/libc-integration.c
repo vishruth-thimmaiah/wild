@@ -102,6 +102,7 @@
 //#CompArgs:-g -no-pie -DDYNAMIC_DEP -DVERIFY_CTORS
 //#CompSoArgs:-g -fPIC -ftls-model=global-dynamic
 //#LinkerDriver:gcc
+//#DiffIgnore:rel.undefined-weak.dynamic.R_386_32
 
 // On nixos, with this configuration, GNU ld seems to only optimise TLSGD to initial-exec rather
 // than local exec. lld does however still optimise to local exec, so we enable it as an additional
@@ -194,6 +195,8 @@ get_int_fn_t get_sometimes_weak_fn_ptr(void);
 // Make sure that we can refer to a non-default version of a symbol from libc.
 #if defined(__x86_64__)
 __asm__(".symver some_old_fn_version, timer_gettime@GLIBC_2.2.5");
+#elif defined(__i386__)
+__asm__(".symver some_old_fn_version, timer_gettime@GLIBC_2.2");
 #elif defined(__aarch64__) || defined(__powerpc64__)
 __asm__(".symver some_old_fn_version, timer_gettime@GLIBC_2.17");
 #elif defined(__riscv) && (__riscv_xlen == 32)

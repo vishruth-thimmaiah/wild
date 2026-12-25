@@ -104,7 +104,9 @@
 //#Shared:as(last/lib/libvalue.so),noadd:last.c
 //#ExpectDynamic:DT_NEEDED count=1
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 
 //#AbstractConfig:repeated-library:repeated-base
 //#AugmentLinkerScript:as(last/lib/shared.ld),template(--no-as-needed -L=/lib -lvalue $O -rpath $OUT_DIR/last/lib):script-shared.ld

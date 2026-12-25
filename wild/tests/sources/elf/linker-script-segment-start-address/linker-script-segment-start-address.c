@@ -16,8 +16,14 @@
 // An empty section comes first in the segment, so it's that section, not the one with the explicit
 // address, that determines where the segment starts.
 //#Config:empty-first:common
+//#SkipArch:i386
 //#LinkerScript:empty-first.ld
 //#ExpectSym:empty_start address=0x4000b0
+
+//#Config:empty-first-i386:common
+//#Arch:i386
+//#LinkerScript:empty-first.ld
+//#ExpectSym:empty_start address=0x400074
 
 // A section that has no content, and so isn't emitted, comes first. The segment starts at the
 // section with the explicit address.

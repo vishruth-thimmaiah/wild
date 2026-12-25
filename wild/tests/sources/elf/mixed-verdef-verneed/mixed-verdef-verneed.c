@@ -7,6 +7,7 @@
 //#Shared:mixed-verdef-verneed-2.c
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#DiffIgnore:.dynamic.DT_RELA*
+//#DiffIgnore:.dynamic.DT_REL*
 //#DiffIgnore:section.got
 //#CompArgs:-fPIE
 //#CompSoArgs:-fPIE

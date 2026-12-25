@@ -1,6 +1,7 @@
 //#CompArgs:-fPIE -ffunction-sections
 //#Object:runtime.c
 //#LinkArgs:-no-pie --emit-relocs
+//#SkipArch:i386
 //#ExpectSection:.rela.text
 //#ExpectSection:.rela.custom.init
 //#NoSection:.rela.text._start

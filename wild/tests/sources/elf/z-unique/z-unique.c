@@ -16,7 +16,9 @@
 //#CompSoArgs:-fno-pie
 //#DiffIgnore:.dynamic.DT_NEEDED
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#Shared:runtime.c
 //#LinkArgs:-no-pie -z unique
 //#ExpectDynamic:DT_GNU_FLAGS_1

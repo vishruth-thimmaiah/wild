@@ -4,7 +4,9 @@
 //#ReferenceLinkers:lld
 //#RunEnabled:false
 //#DiffIgnore:.dynamic.DT_RELA
+//#DiffIgnore:.dynamic.DT_REL
 //#DiffIgnore:.dynamic.DT_RELAENT
+//#DiffIgnore:.dynamic.DT_RELENT
 //#DiffIgnore:section.relro_padding
 
 //#Config:both-hashes:default

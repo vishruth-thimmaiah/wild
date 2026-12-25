@@ -10644,6 +10644,7 @@ fn find_cross_paths(name: &str) -> HashMap<Architecture, PathBuf> {
         Architecture::LoongArch64,
         Architecture::Ppc64,
         Architecture::RiscV32,
+        Architecture::I386,
     ]
     .into_iter()
     .map(|arch| {
